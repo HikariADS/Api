@@ -1,0 +1,11 @@
+.swagger-ui .topbar {
+    background-color: #1f2937 !important;
+    border-bottom: 3px solid #10b981;
+}
+.swagger-ui .topbar-wrapper .link span {
+    color: #10b981 !important;
+    font-weight: bold;
+}
+.swagger-ui .opblock-summary {
+    background-color: #f9fafb !important;
+}

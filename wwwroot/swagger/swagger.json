@@ -1,0 +1,129 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Product Management API",
+    "version": "v1",
+    "description": "API quản lý sản phẩm mẫu sử dụng ASP.NET Core Web API",
+    "contact": {
+      "name": "Dev Team",
+      "email": "support@yourcompany.com",
+      "url": "https://yourcompany.com"
+    }
+  },
+  "paths": {
+    "/api/products": {
+      "get": {
+        "summary": "Lấy danh sách tất cả sản phẩm",
+        "responses": {
+          "200": {
+            "description": "Danh sách sản phẩm",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Thêm sản phẩm mới",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Tạo thành công" },
+          "400": { "description": "Dữ liệu không hợp lệ" }
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "summary": "Lấy thông tin chi tiết sản phẩm",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Chi tiết sản phẩm",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProductDto" }
+              }
+            }
+          },
+          "404": { "description": "Không tìm thấy sản phẩm" }
+        }
+      },
+      "put": {
+        "summary": "Cập nhật thông tin sản phẩm",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ProductDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Cập nhật thành công" },
+          "400": { "description": "Dữ liệu không hợp lệ" },
+          "404": { "description": "Không tìm thấy sản phẩm" }
+        }
+      },
+      "delete": {
+        "summary": "Xóa sản phẩm",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Đã xóa thành công" },
+          "404": { "description": "Không tìm thấy sản phẩm" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProductDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Laptop Dell XPS 13" },
+          "price": { "type": "number", "format": "double", "example": 29999.99 },
+          "category": { "type": "string", "example": "Electronics" }
+        },
+        "required": [ "name", "price" ]
+      }
+    }
+  }
+}
